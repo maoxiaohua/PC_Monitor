@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(python --version 2>&1)",
+      "PowerShell(py --version 2>&1)",
+      "PowerShell(winget --version 2>&1)",
+      "PowerShell(cd \"c:\\\\Users\\\\maoxiaohua\\\\Documents\\\\电脑健康监控\"; Stop-Process -Name pc_monitor -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 1; Start-Process python -ArgumentList \"pc_monitor.py\" -WindowStyle Normal; Start-Sleep -Seconds 3; $p = Get-Process python -ErrorAction SilentlyContinue; if \\($p\\) { Write-Host \"App running OK - PID: $\\($p.Id\\)\"; Stop-Process -Name python -Force } else { Write-Host \"App exited - checking errors...\" })",
+      "PowerShell(cd \"c:\\\\Users\\\\maoxiaohua\\\\Documents\\\\电脑健康监控\"; Copy-Item dist\\\\pc_monitor.exe . -Force; Remove-Item -Recurse -Force build,pc_monitor.spec -ErrorAction SilentlyContinue; Stop-Process -Name python -Force -ErrorAction SilentlyContinue; Start-Process \"$pwd\\\\pc_monitor.exe\"; Start-Sleep -Seconds 3; if \\(Get-Process pc_monitor -ErrorAction SilentlyContinue\\) { Write-Host \"v3.1 running OK\" } else { Write-Host \"Check tray\" })",
+      "PowerShell($env:DASHSCOPE_API_KEY = \"sk-5be0d2f948d24faea406614364c607af\")"
+    ]
+  }
+}
